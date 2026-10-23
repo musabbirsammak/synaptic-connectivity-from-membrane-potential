@@ -28,3 +28,39 @@ def _place(N, kind, rng, cluster_radius=0.2):
     r = cluster_radius * np.sqrt(rng.random(N))
     th = 2 * np.pi * rng.random(N)
     return CLUSTER_CENTRES[lab] + np.c_[r * np.cos(th), r * np.sin(th)]
+
+
+def make_topology(N=20, kind="random", p=0.3, sigma=0.2, frac_exc=0.8, seed=0):
+    """Return (A, is_exc, pos).
+
+    kind = 'random'  : Erdos-Renyi, each directed link with probability p
+           'gauss'   : neurons uniform in the unit square, P(link) = c * exp(-d^2 / 2 sigma^2)
+           'cluster' : 4 spatial clusters + the same Gaussian rule
+    
+    For 'gauss' and 'cluster' the constant c is calibrated so that the expected link
+    density equals p (the paper's normalised Gaussian exceeds 1 for sigma = 0.2).
+    """
+    rng = np.random.default_rng(seed)
+    
+    is_exc = np.zeros(N, bool)
+    is_exc[rng.permutation(N)[: int(round(frac_exc * N))]] = True
+    
+    pos = _place(N, kind, rng)
+    off = ~np.eye(N, dtype=bool)
+    
+    if kind == "random":
+        P = np.full((N, N), p)
+    elif kind in ("gauss", "cluster"):
+        # computes the squared distance between every pair of neurons
+        d2 = ((pos[:, None, :] - pos[None, :, :]) ** 2).sum(-1)
+        # G = 1 for neurons in the same place, and close to 0 for far apart ones.
+        G = np.exp(-d2 / (2 * sigma ** 2))
+        # scales G so that the average probability is still p
+        c = p / G[off].mean()
+        # keeps every probability between 0 and 1.
+        P = np.clip(c * G, 0, 1)
+    else:
+        raise ValueError(f"unknown topology {kind}")
+    
+    A = (rng.random((N, N)) < P) & off
+    return A, is_exc, pos
