@@ -64,3 +64,18 @@ def make_topology(N=20, kind="random", p=0.3, sigma=0.2, frac_exc=0.8, seed=0):
     
     A = (rng.random((N, N)) < P) & off
     return A, is_exc, pos
+
+
+def make_weights(A, is_exc, g_exc, g_inh, weight_cv=0.0, seed=0):
+    """W = A * g(type of presynaptic neuron), optionally log-normally heterogeneous."""
+    rng = np.random.default_rng(seed + 7919)
+    g = np.where(is_exc, g_exc, g_inh)[None, :] * np.ones_like(A, dtype=float)
+    if weight_cv > 0:
+        s2 = np.log(1 + weight_cv ** 2)
+        g = g * rng.lognormal(-s2 / 2, np.sqrt(s2), size=A.shape)
+    return A * g
+
+
+def sparseness(A):
+    """Fraction of existing links over N^2 (Nieus et al. Eq. 1), in percent."""
+    return 100.0 * A.sum() / A.shape[0] ** 2
