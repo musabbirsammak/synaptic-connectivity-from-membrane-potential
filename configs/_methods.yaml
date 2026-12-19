@@ -6,7 +6,6 @@ residual_fhn_inf: {type: residual, model: fhn, labels: inferred, nuisance: inter
 residual_hh:      {type: residual, model: hh, labels: known, nuisance: intercept, select: [gap, bic]}
 diffsim_fhn:      {type: diffsim, model: fhn, presyn: observed, window: 5.0, select: [gap, heldout]}
 diffsim_fhn_sim:  {type: diffsim, model: fhn, presyn: simulated, window: 5.0, select: [gap]}
-pinn_fhn:         {type: pinn, model: fhn, mode: hybrid, window: 50.0, select: [gap]}
 # mismatched physics (HH or Hill-Tononi data, FHN model): blind time scale + kernel drive
 residual_fhn_mm:  {type: residual, model: fhn, labels: known, nuisance: greybox, drive: kernel,
                    time_scale: auto, kernel_tau_ms: auto, select: [gap, "heldout:0.01"]}

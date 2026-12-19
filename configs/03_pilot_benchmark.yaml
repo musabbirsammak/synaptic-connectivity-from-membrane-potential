@@ -12,7 +12,6 @@ methods:
   mclrl_template: {type: mclrl, events: template, select: [dale, gap]}
   residual_fhn:   {type: residual, model: fhn, labels: known, select: [gap, bic]}
   diffsim_fhn:    {type: diffsim, model: fhn, presyn: observed, select: [gap]}
-  pinn_fhn:       {type: pinn, model: fhn, mode: hybrid, select: [gap]}
 analysis:
   references: [mclrl_template, mclrl]
   blind: {mclrl: dale, mclrl_template: dale}

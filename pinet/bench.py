@@ -19,7 +19,7 @@ Config keys (see configs/*.yaml):
                data.<key>      any data-level setting (forces a new simulation),
                                e.g. data.coupling_gain, data.sim.shared_rate, data.weight_cv
   fixed:     default value of every factor not in the grid
-  methods:   {label: {type: mclrl|residual|diffsim|pinn, select: [...], ...kwargs}}
+  methods:   {label: {type: mclrl|residual|diffsim, select: [...], ...kwargs}}
 """
 from __future__ import annotations
 
@@ -168,7 +168,7 @@ def run_method(rec, cond, mcfg, seed):
         if "auto" in (kw.get("time_scale"), kw.get("kernel_tau_ms")):
             return residual.fit_auto(rec, **kw), {}
         return residual.fit(rec, **kw), {}
-    if kind in ("diffsim", "pinn") and kw.get("time_scale") == "auto":
+    if kind == "diffsim" and kw.get("time_scale") == "auto":
         from .methods import residual
         rp = residual.fit_auto(rec, model=kw.get("model", "fhn"), time_scale="auto", nuisance="greybox")
         kw["time_scale"] = rp.extra["auto"]["time_scale"]
@@ -180,9 +180,6 @@ def run_method(rec, cond, mcfg, seed):
             g = S.by_gap(r)
             kw["init_W"] = (r.SE[g["idx"]] + r.SI[g["idx"]])
         return diffsim.fit(rec, seed=seed, **kw), {}
-    if kind == "pinn":
-        from .methods import pinn
-        return pinn.fit(rec, seed=seed, **kw), {}
     raise ValueError(kind)
 
 

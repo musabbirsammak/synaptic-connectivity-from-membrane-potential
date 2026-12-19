@@ -10,7 +10,6 @@ methods:
   residual_inf: {type: residual, model: fhn, labels: inferred, select: [gap, dale]}
   diffsim:      {type: diffsim, model: fhn, presyn: observed, select: [gap, heldout]}
   diffsim_sim:  {type: diffsim, model: fhn, presyn: simulated, select: [gap]}
-  pinn:         {type: pinn, model: fhn, mode: hybrid, select: [gap]}
 analysis:
   references: [mclrl]
   blind: {mclrl: dale}
