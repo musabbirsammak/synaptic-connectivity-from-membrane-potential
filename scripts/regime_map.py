@@ -14,7 +14,7 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from pinet.sim.simulate import simulate, network_stats  # noqa: E402
+from synconn.sim.simulate import simulate, network_stats  # noqa: E402
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

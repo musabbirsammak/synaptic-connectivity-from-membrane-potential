@@ -1,4 +1,4 @@
-# pinet-connectivity
+# synconn-connectivity
 
 Code for the study **"Physics-informed inference of synaptic connectivity from
 membrane potentials"**: a benchmark of conductance-based, physics-informed estimators against MCLRL (Nieus et al., *Front. Appl. Math. Stat.* 2022).
@@ -9,7 +9,7 @@ statistics is here. Every experiment is one YAML file; every result is traceable
 ## Layout
 
 ```
-pinet/
+synconn/
   networks.py        random / Gaussian / 4-cluster topologies, E/I, weights
   models.py          FHN and HH neuron + kinetic-synapse equations (NumPy and JAX)
   recording.py       the on-disk data format shared by all simulators and methods

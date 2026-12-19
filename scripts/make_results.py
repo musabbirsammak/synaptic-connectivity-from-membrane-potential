@@ -32,7 +32,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import matplotlib.ticker  # noqa: E402,F401
 
-from pinet.bench import load_config  # noqa: E402
+from synconn.bench import load_config  # noqa: E402
 
 # ---------------------------------------------------------------- experiments ---------
 EXPERIMENTS = [
@@ -161,7 +161,7 @@ def load_experiment(exp, analyze_first):
     out = cfg["out"] if os.path.isabs(cfg["out"]) else os.path.join(ROOT, cfg["out"])
     adir = os.path.join(out, "analysis")
     if analyze_first and glob.glob(os.path.join(out, "rows", "*.json")):
-        from pinet.analysis import analyze
+        from synconn.analysis import analyze
         print(f"  analysing {exp['name']} ...")
         analyze(out, cfg)
     summ_f = os.path.join(adir, "summary.csv")

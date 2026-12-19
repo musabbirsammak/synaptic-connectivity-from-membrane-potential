@@ -7,7 +7,7 @@ jax = pytest.importorskip("jax")
 def test_gradient_matches_finite_differences():
     import jax.numpy as jnp
     jax.config.update("jax_enable_x64", True)
-    from pinet.models import FHN
+    from synconn.models import FHN
     m = FHN()
 
     def loss(Wflat):

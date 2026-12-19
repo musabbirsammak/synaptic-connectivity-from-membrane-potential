@@ -18,7 +18,7 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")
 
-from pinet.bench import data_config, get_recording, job_list, load_config, run_job  # noqa: E402
+from synconn.bench import data_config, get_recording, job_list, load_config, run_job  # noqa: E402
 
 
 def _git_hash():

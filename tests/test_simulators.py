@@ -1,6 +1,6 @@
 import numpy as np
-from pinet.sim.simulate import simulate, network_stats
-from pinet.sim.events import ground_truth_events
+from synconn.sim.simulate import simulate, network_stats
+from synconn.sim.events import ground_truth_events
 
 
 def test_unconnected_network_is_independent():
@@ -35,7 +35,7 @@ def test_hh_runs_and_fires():
 
 
 def test_detection_tools_on_ground_truth():
-    from pinet.sim.events import detection_quality, auto_lags, widen_lags
+    from synconn.sim.events import detection_quality, auto_lags, widen_lags
     rec = simulate(dict(model="fhn", N=8, T=2000), seed=3)
     ev = ground_truth_events(rec)
     q = detection_quality(ev, ev)
@@ -47,7 +47,7 @@ def test_detection_tools_on_ground_truth():
 
 
 def test_template_detector_finds_synthetic_psps():
-    from pinet.sim.events import psp_template, clements_bekkers
+    from synconn.sim.events import psp_template, clements_bekkers
     rng = np.random.default_rng(0)
     v = 0.02 * rng.normal(size=20000)
     T = psp_template(0.1, 2, 10)

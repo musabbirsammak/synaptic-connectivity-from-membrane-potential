@@ -9,8 +9,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from pinet.analysis import analyze  # noqa: E402
-from pinet.bench import load_config  # noqa: E402
+from synconn.analysis import analyze  # noqa: E402
+from synconn.bench import load_config  # noqa: E402
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

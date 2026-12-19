@@ -1,7 +1,7 @@
 #!/bin/bash
 # Cluster sweep: one array task per shard.  Results are written one file per job, so
 # re-submitting resumes.   sbatch --array=0-49 slurm_array.sh configs/03_pilot_benchmark.yaml
-#SBATCH --job-name=pinet
+#SBATCH --job-name=synconn
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
 #SBATCH --time=08:00:00

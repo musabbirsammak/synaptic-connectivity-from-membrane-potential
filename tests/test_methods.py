@@ -1,10 +1,10 @@
 """Method sanity: on matched-physics data every estimator must recover the network."""
 import numpy as np
 import pytest
-from pinet.sim.simulate import simulate
-from pinet.sim.events import ground_truth_events
-from pinet.methods import mclrl, residual
-from pinet.eval.metrics import score_path, summarize_path
+from synconn.sim.simulate import simulate
+from synconn.sim.events import ground_truth_events
+from synconn.methods import mclrl, residual
+from synconn.eval.metrics import score_path, summarize_path
 
 
 @pytest.fixture(scope="module")

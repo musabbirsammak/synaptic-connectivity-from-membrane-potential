@@ -1,5 +1,5 @@
 import numpy as np
-from pinet.eval.metrics import mcc_from, rates_from, dale_precision, partial_auc, roc_from_scores
+from synconn.eval.metrics import mcc_from, rates_from, dale_precision, partial_auc, roc_from_scores
 
 
 def test_worked_example_from_handbook():
@@ -28,7 +28,7 @@ def test_perfect_scores_give_unit_pauc():
 
 def test_holm_and_families():
     import pandas as pd
-    from pinet.analysis import holm, paired_tests
+    from synconn.analysis import holm, paired_tests
     assert list(holm([0.01, 0.04, 0.03])) == [0.03, 0.06, 0.06]
     rows = []
     for net in range(8):

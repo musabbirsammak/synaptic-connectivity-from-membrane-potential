@@ -26,8 +26,8 @@ import numpy as np
 import yaml
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-from pinet.networks import make_topology  # noqa: E402  (numpy-only modules, safe in `sim`)
-from pinet.recording import Recording  # noqa: E402
+from synconn.networks import make_topology  # noqa: E402  (numpy-only modules, safe in `sim`)
+from synconn.recording import Recording  # noqa: E402
 
 import nest  # noqa: E402
 

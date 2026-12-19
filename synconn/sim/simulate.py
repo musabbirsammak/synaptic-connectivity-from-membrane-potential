@@ -1,7 +1,7 @@
 """Generate ground-truth recordings from a config dict (see configs/*.yaml, key `data`).
 
 Example
-    from pinet.sim.simulate import simulate
+    from synconn.sim.simulate import simulate
     rec = simulate(dict(model="fhn", N=20, topology="random", p=0.3, T=5000), seed=0)
 """
 from __future__ import annotations
