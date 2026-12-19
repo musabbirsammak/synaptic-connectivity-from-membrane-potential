@@ -36,7 +36,8 @@ tests/               simulator, method, metric and gradient checks
 
 ```bash
 python -m venv infer && source infer/bin/activate
-pip install -r requirements.txt
+pip install -r requirements-lock.txt   # exact versions used for the paper
+# or, for the latest compatible versions: pip install -r requirements.txt
 ```
 
 ## Quick start
