@@ -1,0 +1,16 @@
+# RQ2/RQ3: IPSPs below the GABA-A reversal look like EPSPs.  MCLRL sees the flipped labels;
+# conductance-based methods model (E_j - V_i) and are unaffected by construction.
+# The physics methods are run once per condition as the reference level.
+name: 05_misclassification
+data: {model: fhn, N: 20, topology: random, p: 0.3, T: 5000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 3
+factors:
+  misclass: [0.0, 0.2, 0.5, 0.9]
+methods:
+  mclrl:        {type: mclrl, select: [dale, gap]}
+  residual_inf: {type: residual, model: fhn, labels: inferred, select: [gap, dale]}
+analysis:
+  references: [mclrl]
+  blind: {mclrl: dale}
+  primary: {methods: [residual_inf], kinds: [blind]}

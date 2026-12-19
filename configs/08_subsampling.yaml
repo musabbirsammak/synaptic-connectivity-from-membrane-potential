@@ -1,0 +1,17 @@
+# RQ2: hidden neurons.  20-of-100 as in the paper, plus "less"/"most" connected subsets.
+name: 08_subsampling
+data: {model: fhn, N: 100, topology: random, p: 0.2, T: 5000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 1
+factors:
+  observed_frac: [1.0, 0.5, 0.2]
+  subsample_mode: [random, less, most]
+methods:
+  mclrl:          {type: mclrl, select: [dale, gap]}
+  mclrl_template: {type: mclrl, events: template, select: [dale, gap]}
+  residual_fhn:   {type: residual, model: fhn, labels: known, select: [gap, bic]}
+  residual_inf:   {type: residual, model: fhn, labels: inferred, select: [gap, dale]}
+analysis:
+  references: [mclrl_template, mclrl]
+  blind: {mclrl: dale, mclrl_template: dale}
+  primary: {methods: [residual_fhn], kinds: [blind]}

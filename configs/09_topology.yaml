@@ -1,0 +1,16 @@
+# Replication of paper Sec. 3.3-3.4 with all methods: 100 neurons, three topologies.
+name: 09_topology
+data: {model: fhn, N: 100, topology: random, p: 0.2, T: 5000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 1
+factors:
+  data.topology: [random, gauss, cluster]
+methods:
+  mclrl:        {type: mclrl, select: [dale, gap]}
+  residual_fhn: {type: residual, model: fhn, labels: known, select: [gap, bic]}
+  residual_inf: {type: residual, model: fhn, labels: inferred, select: [gap, dale]}
+  diffsim_fhn:  {type: diffsim, model: fhn, presyn: observed, batch_windows: 128, select: [gap]}
+analysis:
+  references: [mclrl]
+  blind: {mclrl: dale}
+  primary: {methods: [residual_fhn], kinds: [blind]}

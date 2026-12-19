@@ -1,0 +1,16 @@
+# Robustness of the blind lambda rules: log-normal synaptic weights (CV 0 - 1) break the
+# bimodality that the Otsu gap rule relies on.
+name: 12_weight_heterogeneity
+data: {model: fhn, N: 20, topology: random, p: 0.3, T: 5000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 1
+factors:
+  data.weight_cv: [0.0, 0.5, 1.0]
+methods:
+  mclrl:        {type: mclrl, select: [dale, gap, heldout]}
+  residual_fhn: {type: residual, model: fhn, labels: known, select: [gap, bic, "heldout:0.01", stability]}
+  residual_inf: {type: residual, model: fhn, labels: inferred, select: [gap, dale]}
+analysis:
+  references: [mclrl]
+  blind: {mclrl: dale}
+  primary: {methods: [residual_fhn], kinds: [blind]}

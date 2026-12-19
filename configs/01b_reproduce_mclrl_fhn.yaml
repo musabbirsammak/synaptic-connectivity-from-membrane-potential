@@ -1,0 +1,12 @@
+# Same protocol as 01 on FHN networks (runs without NEST): instrumental noise and
+# IPSP->EPSP misclassification (paper Fig. 3).
+name: 01b_reproduce_mclrl_fhn
+data: {model: fhn, N: 20, topology: random, p: 0.3, T: 5000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+reps: 3
+factors:
+  event_noise: [[0, 0], [0, 1], [1, 2], [2, 4], [8, 16]]
+  misclass: [0.0, 0.5, 0.9]
+methods:
+  mclrl: {type: mclrl, n_lambdas: 20, heldout_frac: 0.0, select: [dale, gap]}
+analysis: {reference: mclrl, blind: {mclrl: dale}}

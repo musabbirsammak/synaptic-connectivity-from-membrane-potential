@@ -1,0 +1,13 @@
+# Reduced version of 06_recording_length (3 networks, fast methods) used to check the
+# pipeline end to end.  The full study uses 06_recording_length.yaml.
+name: demo_recording_length
+data: {model: fhn, N: 20, topology: random, p: 0.3, T: 5000}
+networks: [0, 1, 2]
+reps: 1
+factors:
+  record_length: [250, 500, 1000, 2000, 5000]
+methods:
+  mclrl:        {type: mclrl, n_lambdas: 15, select: [dale, gap]}
+  residual_fhn: {type: residual, model: fhn, labels: known, select: [gap, bic]}
+  residual_inf: {type: residual, model: fhn, labels: inferred, select: [gap, dale]}
+analysis: {reference: mclrl, blind: {mclrl: dale}}

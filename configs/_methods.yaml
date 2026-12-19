@@ -1,0 +1,12 @@
+# Reference method blocks.  Copy into experiment configs (YAML anchors do not cross files).
+mclrl:            {type: mclrl, events: ground_truth, n_lambdas: 20, lambda_ratio: 0.01, select: [dale, gap, heldout]}
+mclrl_template:   {type: mclrl, events: template, n_lambdas: 20, select: [dale, gap]}
+residual_fhn:     {type: residual, model: fhn, labels: known, nuisance: intercept, select: [gap, bic, "heldout:0.01"]}
+residual_fhn_inf: {type: residual, model: fhn, labels: inferred, nuisance: intercept, select: [gap, dale]}
+residual_hh:      {type: residual, model: hh, labels: known, nuisance: intercept, select: [gap, bic]}
+diffsim_fhn:      {type: diffsim, model: fhn, presyn: observed, window: 5.0, select: [gap, heldout]}
+diffsim_fhn_sim:  {type: diffsim, model: fhn, presyn: simulated, window: 5.0, select: [gap]}
+pinn_fhn:         {type: pinn, model: fhn, mode: hybrid, window: 50.0, select: [gap]}
+# mismatched physics (HH or Hill-Tononi data, FHN model): blind time scale + kernel drive
+residual_fhn_mm:  {type: residual, model: fhn, labels: known, nuisance: greybox, drive: kernel,
+                   time_scale: auto, kernel_tau_ms: auto, select: [gap, "heldout:0.01"]}

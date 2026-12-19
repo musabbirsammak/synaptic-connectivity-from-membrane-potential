@@ -1,0 +1,19 @@
+# Exercise 10: pilot benchmark.  Ten networks, recording length x voltage noise, four
+# methods, paired statistics.  Core figure of a first paper.
+name: 03_pilot_benchmark
+data: {model: fhn, N: 20, topology: random, p: 0.3, T: 10000, weight_cv: 0.3}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 3
+factors:
+  record_length: [1000, 2000, 5000, 10000]
+  obs_noise: [0.0, 0.25, 0.5]
+methods:
+  mclrl:          {type: mclrl, select: [dale, gap]}
+  mclrl_template: {type: mclrl, events: template, select: [dale, gap]}
+  residual_fhn:   {type: residual, model: fhn, labels: known, select: [gap, bic]}
+  diffsim_fhn:    {type: diffsim, model: fhn, presyn: observed, select: [gap]}
+  pinn_fhn:       {type: pinn, model: fhn, mode: hybrid, select: [gap]}
+analysis:
+  references: [mclrl_template, mclrl]
+  blind: {mclrl: dale, mclrl_template: dale}
+  primary: {methods: [residual_fhn], kinds: [blind]}

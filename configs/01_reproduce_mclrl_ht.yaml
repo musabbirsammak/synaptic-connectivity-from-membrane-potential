@@ -1,0 +1,12 @@
+# Exercise 8: reproduce Nieus et al. (2022) Fig. 2-3 on Hill-Tononi data.
+# 1) in the `sim` env:  for s in 0..9: python sim_nest/nest_ht.py --config configs/01_reproduce_mclrl_ht.yaml --seed $s --out data/ht20_s$s
+# 2) in the `infer` env: python scripts/run_benchmark.py configs/01_reproduce_mclrl_ht.yaml --jobs 4
+name: 01_reproduce_mclrl_ht
+data: {model: ht, source: dir, dir_pattern: "data/ht20_s{seed}", N: 20, topology: random, p: 0.3, T: 5000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 10
+factors:
+  event_noise: [[0, 0], [0, 1], [1, 2], [2, 4], [8, 16]]
+methods:
+  mclrl: {type: mclrl, n_lambdas: 25, lambda_ratio: 0.003, heldout_frac: 0.0, select: [dale, gap]}
+analysis: {reference: mclrl, blind: {mclrl: dale}}

@@ -1,0 +1,17 @@
+# Sanity + headline 1: matched physics (hh data, hh model).  Every physics method must
+# reach MCC ~ 1 here; if not it is a bug, not a finding.
+name: 02_matched_hh
+data: {model: hh, N: 20, topology: random, p: 0.3, T: 5000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 1
+methods:
+  mclrl:        {type: mclrl, select: [dale, gap, heldout]}
+  residual:     {type: residual, model: hh, labels: known, select: [gap, bic, "heldout:0.01"]}
+  residual_inf: {type: residual, model: hh, labels: inferred, select: [gap, dale]}
+  diffsim:      {type: diffsim, model: hh, presyn: observed, substeps: 4, batch_windows: 128, select: [gap, heldout]}
+  diffsim_sim:  {type: diffsim, model: hh, presyn: simulated, substeps: 4, batch_windows: 128, select: [gap]}
+  pinn:         {type: pinn, model: hh, mode: hybrid, select: [gap]}
+analysis:
+  references: [mclrl]
+  blind: {mclrl: dale}
+  primary: {methods: [residual], kinds: [blind]}

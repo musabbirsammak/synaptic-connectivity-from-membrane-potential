@@ -1,0 +1,24 @@
+# Exercise 9 / main result: Hill-Tononi ground truth (mismatched by construction),
+# FHN and HH physics vs MCLRL.  Requires data/ht20_s{seed} from sim_nest/nest_ht.py
+# (use T: 10000 there for the longest recording).
+name: 11_mismatch_ht
+data: {model: ht, source: dir, dir_pattern: "data/ht20_s{seed}", N: 20, T: 10000}
+networks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+reps: 3
+factors:
+  record_length: [2000, 5000, 10000]
+  obs_noise: [0.0, 0.25]
+methods:
+  mclrl:           {type: mclrl, select: [dale, gap]}
+  mclrl_template:  {type: mclrl, events: template, select: [dale, gap]}
+  residual_fhn_mm: {type: residual, model: fhn, labels: known, nuisance: greybox, drive: kernel,
+                    time_scale: auto, kernel_tau_ms: auto, select: [gap, "heldout:0.01"]}
+  residual_hh_mm:  {type: residual, model: hh, labels: known, nuisance: greybox, drive: kernel,
+                    kernel_tau_ms: auto, select: [gap, "heldout:0.01"]}
+  residual_hh_inf: {type: residual, model: hh, labels: inferred, nuisance: greybox, drive: kernel,
+                    kernel_tau_ms: auto, select: [gap, dale]}
+  diffsim_fhn_mm:  {type: diffsim, model: fhn, presyn: observed, time_scale: auto, select: [gap]}
+analysis:
+  references: [mclrl_template, mclrl]
+  blind: {mclrl: dale, mclrl_template: dale}
+  primary: {methods: [residual_fhn_mm], kinds: [blind]}
